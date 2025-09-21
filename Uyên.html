@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chúc Mừng Sinh Nhật Chị Uyên</title>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.22.9/babel.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #ffcc00, #ffe066, #fff8dc);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    h1, h3 {
+      font-family: 'Dancing Script', cursive;
+    }
+    .bg-sparkle {
+      position: fixed;
+      width: 25px;
+      height: 25px;
+      background: radial-gradient(circle, rgba(255,255,255,0.9), transparent);
+      border-radius: 50%;
+      animation: bgSparkle 1.8s ease-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes bgSparkle {
+      0% { transform: scale(0); opacity: 1; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+    #fireworks {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 70px;
+      height: 90px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      animation: float 4s infinite ease-in-out, sway 2s infinite ease-in-out;
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+    }
+    .balloon:hover {
+      transform: scale(1.2) rotate(10deg);
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.4));
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh); }
+      100% { transform: translateY(-100vh); }
+    }
+    @keyframes sway {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(5deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .popped {
+      animation: pop 0.5s forwards;
+    }
+    @keyframes pop {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(2); }
+      100% { transform: scale(0); opacity: 0; }
+    }
+    .balloon-confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: hsl(var(--hue), 100%, 50%);
+      animation: balloonConfetti 1.5s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes balloonConfetti {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--x), var(--y)) rotate(360deg); opacity: 0; }
+    }
+    .animate-jelly {
+      animation: jelly 0.8s ease;
+    }
+    @keyframes jelly {
+      0% { transform: scale(1, 1); }
+      30% { transform: scale(1.3, 0.7); }
+      40% { transform: scale(0.7, 1.3); }
+      50% { transform: scale(1.2, 0.8); }
+      65% { transform: scale(0.9, 1.1); }
+      75% { transform: scale(1.1, 0.9); }
+      100% { transform: scale(1, 1); }
+    }
+    .wish-container {
+      transition: all 0.5s ease;
+      position: relative;
+      outline: none;
+      border: none;
+      box-shadow: 0 4px 15px rgba(77, 168, 218, 0.4);
+    }
+    .wish-transition-0 {
+      animation: wishChange0 1s ease;
+    }
+    .wish-transition-1 {
+      animation: wishChange1 1.2s ease;
+    }
+    .wish-transition-2 {
+      animation: wishChange2 1.2s ease;
+    }
+    .wish-transition-3 {
+      animation: wishChange3 1.2s ease;
+    }
+    .wish-transition-4 {
+      animation: wishChange4 1.2s ease;
+    }
+    .wish-transition-5 {
+      animation: wishChange5 1.5s ease;
+    }
+    @keyframes wishChange0 {
+      0% { transform: scale(1) rotate(0deg); opacity: 1; filter: brightness(1); }
+      50% { transform: scale(1.4) rotate(15deg); opacity: 0; filter: brightness(1.5); }
+      51% { transform: scale(0.6) rotate(-15deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; filter: brightness(1); }
+    }
+    @keyframes wishChange1 {
+      0% { transform: translateX(0) rotate(0deg); opacity: 1; filter: brightness(1); }
+      50% { transform: translateX(-100px) rotate(-20deg); opacity: 0; filter: brightness(1.8); }
+      51% { transform: translateX(100px) rotate(20deg); opacity: 0; }
+      100% { transform: translateX(0) rotate(0deg); opacity: 1; filter: brightness(1); }
+    }
+    @keyframes wishChange2 {
+      0% { transform: scale(1) translateY(0); opacity: 1; filter: brightness(1); }
+      50% { transform: scale(0.5) translateY(80px); opacity: 0; filter: brightness(1.8); }
+      51% { transform: scale(1.5) translateY(-80px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; filter: brightness(1); }
+    }
+    @keyframes wishChange3 {
+      0% { transform: rotateY(0deg) scale(1); opacity: 1; filter: brightness(1); }
+      50% { transform: rotateY(180deg) scale(0.7); opacity: 0; filter: brightness(1.8); }
+      51% { transform: rotateY(-180deg) scale(1.3); opacity: 0; }
+      100% { transform: rotateY(0deg) scale(1); opacity: 1; filter: brightness(1); }
+    }
+    @keyframes wishChange4 {
+      0% { transform: skew(0deg) translate(0); opacity: 1; filter: brightness(1); }
+      50% { transform: skew(20deg) translateX(50px); opacity: 0; filter: brightness(1.8); }
+      51% { transform: skew(-20deg) translateX(-50px); opacity: 0; }
+      100% { transform: skew(0deg) translate(0); opacity: 1; filter: brightness(1); }
+    }
+    @keyframes wishChange5 {
+      0% { transform: scale(0.5) rotate(-15deg) translateY(50px); opacity: 0; filter: brightness(0.5); box-shadow: 0 0 0 rgba(77, 168, 218, 0); }
+      50% { transform: scale(1.5) rotate(10deg) translateY(-20px); opacity: 1; filter: brightness(2); box-shadow: 0 0 50px rgba(77, 168, 218, 1); }
+      75% { transform: scale(1.2) rotate(-5deg) translateY(10px); }
+      100% { transform: scale(1) rotate(0deg) translateY(0); opacity: 1; filter: brightness(1); box-shadow: 0 0 20px rgba(77, 168, 218, 0.6); }
+    }
+    .sparkle {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle, #ffd700, transparent);
+      border-radius: 50%;
+      animation: sparkle 1.5s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes sparkle {
+      0% { transform: scale(0) rotate(0deg); opacity: 1; }
+      100% { transform: scale(4) rotate(360deg); opacity: 0; }
+    }
+    .confetti {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: hsl(var(--hue), 100%, 50%);
+      animation: confettiFall 3s ease-out forwards;
+      pointer-events: none;
+      border-radius: 3px;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(120vh) rotate(1080deg); opacity: 0; }
+    }
+    .soft-shadow {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px rgba(183, 77, 218, 0.3);
+      pointer-events: none;
+      animation: softPulse 2s ease-in-out infinite;
+    }
+    @keyframes softPulse {
+      0% { box-shadow: 0 4px 20px rgba(183, 77, 218, 0.5); }
+      50% { box-shadow: 0 6px 25px rgba(183, 77, 218, 0.4); }
+      100% { box-shadow: 0 4px 20px rgba(183, 77, 218, 0.3); }
+    }
+    .glow-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 1rem;
+      box-shadow: 0 0 20px rgba(183, 77, 218, 0.6);
+      pointer-events: none;
+      animation: glowPulse 1.5s ease-out;
+    }
+    @keyframes glowPulse {
+      0% { box-shadow: 0 0 10px rgba(183, 77, 218, 0.4); }
+      50% { box-shadow: 0 0 40px rgba(183, 77, 218, 0.8); }
+      100% { box-shadow: 0 0 10px rgba(183, 77, 218, 0.4); }
+    }
+    .title-glow {
+      color: #ffffff;
+      text-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.9),
+        0 0 20px rgba(180, 77, 218, 0.962),
+        0 0 30px rgba(187, 0, 255, 0.463);
+      font-size: 3rem;
+      font-weight: 700;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+      white-space: nowrap;
+      text-align: center;
+    }
+    @media (min-width: 768px) {
+      .title-glow {
+        font-size: 5rem;
+      }
+    }
+    .wish-button, .prayer-button {
+      position: relative;
+      background: linear-gradient(45deg, #ffd700, #ffef99, #ffd700);
+      background-size: 300%;
+      animation: gradientMagic 4s ease infinite;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+      transition: all 0.4s ease;
+      z-index: 10;
+      border: 2px solid #4dbeda;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+    }
+    .wish-button:hover, .prayer-button:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 40px rgba(77, 168, 218, 1), 0 0 60px rgba(179, 224, 255, 0.8);
+      background: linear-gradient(45deg, #ffcc00, #ffef99, #ffd700);
+    }
+    @keyframes gradientMagic {
+      0% { background-position: 0%; }
+      50% { background-position: 300%; }
+      100% { background-position: 0%; }
+    }
+    .button-sparkle {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: radial-gradient(circle, #ffffff, transparent);
+      border-radius: 50%;
+      animation: buttonSparkle 1.2s ease-out forwards;
+      pointer-events: none;
+      z-index: 11;
+    }
+    @keyframes buttonSparkle {
+      0% { transform: scale(0) rotate(0deg); opacity: 1; }
+      100% { transform: scale(3) rotate(360deg); opacity: 0; }
+    }
+    .wish-style-1 {
+      color: #ffd700;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(77, 168, 218, 0.8), 0 0 20px rgba(255, 255, 255, 0.6);
+    }
+    .wish-style-2 {
+      color: #00ccff;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(0, 191, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.6);
+    }
+    .wish-style-3 {
+      color: #ff9900;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(255, 165, 0, 0.8), 0 0 20px rgba(255, 255, 255, 0.6);
+    }
+    .wish-style-4 {
+      color: #ffd700;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 255, 255, 0.6);
+    }
+  .wish-style-5 {
+    color: #800080; /* tím đậm */
+    font-weight: 700;
+    text-shadow: 
+    0 0 5px #fff, 
+    0 0 10px #fff, 
+    2px 2px 4px rgba(0,0,0,0.6); /* bóng đổ đen */
+    }
+    @keyframes pulseText {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .wish-textarea-container {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 1rem;
+      background: linear-gradient(45deg, rgba(77, 168, 218, 0.2), rgba(230, 243, 255, 0.2));
+      border-radius: 1.5rem;
+      box-shadow: 0 0 30px rgba(77, 168, 218, 0.7);
+      animation: magicalGlow 3s ease-in-out infinite;
+    }
+    @keyframes magicalGlow {
+      0% { box-shadow: 0 0 20px rgba(77, 168, 218, 0.7), 0 0 40px rgba(179, 224, 255, 0.5); }
+      50% { box-shadow: 0 0 40px rgba(77, 168, 218, 1), 0 0 60px rgba(179, 224, 255, 0.8); }
+      100% { box-shadow: 0 0 20px rgba(77, 168, 218, 0.7), 0 0 40px rgba(179, 224, 255, 0.5); }
+    }
+    .wish-textarea {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 1rem;
+      border: none;
+      background: linear-gradient(135deg, rgba(230, 243, 255, 0.95), rgba(179, 224, 255, 0.95));
+      box-shadow: 0 4px 15px rgba(77, 168, 218, 0.5);
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+      color: #ffd700;
+      font-weight: 600;
+      resize: none;
+      transition: all 0.3s ease;
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+    .wish-textarea:focus {
+      outline: none;
+      box-shadow: 0 0 30px rgba(77, 168, 218, 1);
+      background: linear-gradient(135deg, rgba(230, 243, 255, 1), rgba(179, 224, 255, 1));
+      transform: scale(1.03);
+    }
+    .wish-textarea:hover {
+      box-shadow: 0 0 35px rgba(77, 168, 218, 1);
+      transform: scale(1.03);
+    }
+    .wish-textarea::placeholder {
+      color: #ffef99;
+      font-style: italic;
+      font-weight: 500;
+    }
+    .textarea-glow {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      right: -4px;
+      bottom: -4px;
+      border-radius: 1.5rem;
+      background: linear-gradient(45deg, #ffd700, #ffd700, #ffd700);
+      background-size: 300%;
+      animation: gradientFlow 6s ease infinite;
+      z-index: -1;
+      filter: blur(10px);
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0%; }
+      50% { background-position: 300%; }
+      100% { background-position: 0%; }
+    }
+    .textarea-sparkle {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle, #ffd700, transparent);
+      border-radius: 50%;
+      animation: sparkle 2.5s ease-out infinite;
+      pointer-events: none;
+    }
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+    .modal-content {
+      background: linear-gradient(45deg, #ffd700, #ffef99);
+      padding: 2rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 30px rgba(77, 168, 218, 0.5), 0 0 50px rgba(179, 224, 255, 0.5);
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+      animation: modalPop 1s ease forwards;
+      overflow: hidden;
+    }
+    .special-modal-content {
+      background: linear-gradient(45deg, #ff66b3, #ffd700);
+      padding: 2rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 30px rgba(255, 102, 179, 0.5), 0 0 50px rgba(255, 215, 0, 0.5);
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+      animation: modalPop 1s ease forwards;
+      overflow: hidden;
+    }
+    .general-modal-content {
+      background: linear-gradient(45deg, #ffd700, #ffd700);
+      padding: 2rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 30px rgba(77, 168, 218, 0.5), 0 0 50px rgba(255, 215, 0, 0.5);
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+      animation: modalPop 1s ease forwards;
+      overflow: hidden;
+    }
+    @keyframes modalPop {
+      0% { transform: scale(0) rotate(0deg); opacity: 0; }
+      60% { transform: scale(1.2) rotate(10deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .modal-content p {
+      font-size: 1.25rem;
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 10px rgba(77, 168, 218, 0.8), 0 0 20px rgba(255, 255, 255, 0.8);
+      animation: textShine 3s ease infinite;
+    }
+    .special-modal-content p, .general-modal-content p {
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 102, 179, 0.8);
+    }
+    @keyframes textShine {
+      0% { text-shadow: 0 0 10px rgba(77, 168, 218, 0.8), 0 0 20px rgba(255, 255, 255, 0.8); color: #fff; }
+      50% { text-shadow: 0 0 20px rgba(77, 168, 218, 1), 0 0 30px rgba(255, 255, 255, 1); color: #fff8dc; }
+      100% { text-shadow: 0 0 10px rgba(77, 168, 218, 0.8), 0 0 20px rgba(255, 255, 255, 0.8); color: #fff; }
+    }
+    .special-modal-content::after {
+      content: '🌟 Điều Ước Đặc Biệt Từ Phương Anh 🌟';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-size: 1rem;
+      color: #fff;
+      padding: 0.5rem 0;
+      background: rgba(255, 102, 179, 0.8);
+      border-radius: 1.5rem 1.5rem 0 0;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+    }
+    .modal-content button, .special-modal-content button, .general-modal-content button {
+      background: linear-gradient(45deg, #ffd700, #ffef99);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .special-modal-content button {
+      background: linear-gradient(45deg, #ff66b3, #ffd700);
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+    }
+    .modal-content button:hover, .special-modal-content button:hover, .general-modal-content button:hover {
+      background: linear-gradient(45deg, #ffcc00, #ffd966);
+      transform: scale(1.05);
+    }
+    .special-modal-content button:hover {
+      background: linear-gradient(45deg, #ff4d99, #ffcc00);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 1);
+    }
+    .modal-sparkle, .special-modal-sparkle, .general-modal-sparkle {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle, #ffd700, transparent);
+      border-radius: 50%;
+      animation: sparkle 1.5s ease-out forwards;
+      pointer-events: none;
+    }
+    .modal-confetti, .special-modal-confetti, .general-modal-confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: hsl(var(--hue), 100%, 50%);
+      animation: modalConfettiFall 2s ease-out forwards;
+      pointer-events: none;
+      border-radius: 2px;
+    }
+    @keyframes modalConfettiFall {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100px) rotate(720deg); opacity: 0; }
+    }
+    .modal-star, .special-modal-star, .general-modal-star {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZDcwMCIgZD0iTTEyIDIuMjVsNS41IDkuM0gyLjVsNS41LTkuM3ptMCA0Ljg0bC0zLjUgNS45NiA2LjUtMi43IDYuNSAyLjctMy41LTUuOTZ6bTAgOS4xMWwtNS41IDkuMyA5LjUtMy45IDkuNSAzLjktNS41LTkuM3oiLz48L3N2Zz4=') no-repeat center;
+      background-size: contain;
+      animation: fallingStar 2s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes fallingStar {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100px) rotate(360deg); opacity: 0; }
+    }
+    .modal-petal, .special-modal-petal, .general-modal-petal {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZDcwMCIgZD0iTTEyIDEyYzAgMi43Ni0yLjI0IDUtNSAyLjUtMi41IDAtMi41LTIuMjQtMi41LTUgMi41IDAtNS0yLjI0LTUtNSAyLjI4IDAgNSAyLjI0IDUgNXoiLz48L3N2Zz4=') no-repeat center;
+      background-size: contain;
+      animation: fallingPetal 3s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes fallingPetal {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100px) rotate(720deg); opacity: 0; }
+    }
+    .admin-wish-view {
+      margin-top: 2rem;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 1.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 15px rgba(77, 168, 218, 0.3);
+    }
+    .admin-wish-view h3 {
+      color: #ffd700;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .admin-wish-view ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      color: #333;
+    }
+    .admin-wish-view li {
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      background: rgba(230, 243, 255, 0.8);
+      transition: all 0.3s ease;
+    }
+    .admin-wish-view li:hover {
+      background: rgba(179, 224, 255, 1);
+      transform: scale(1.02);
+    }
+    .highlight-wish {
+      background: linear-gradient(45deg, #ffd700, #ffd700);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 0 20px rgba(77, 168, 218, 0.8);
+      animation: highlightPulse 2s ease-in-out infinite;
+      position: relative;
+    }
+    .highlight-wish::before {
+      content: '🌟 Điều Ước Đặc Biệt Từ Phương Anh 🌟';
+      display: block;
+      font-size: 0.9rem;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+    }
+    @keyframes highlightPulse {
+      0% { box-shadow: 0 0 20px rgba(77, 168, 218, 0.8); }
+      50% { box-shadow: 0 0 30px rgba(255, 215, 0, 1); }
+      100% { box-shadow: 0 0 20px rgba(77, 168, 218, 0.8); }
+    }
+    .highlight-sparkle {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: radial-gradient(circle, #ffd700, transparent);
+      border-radius: 50%;
+      animation: sparkle 1.5s ease-out infinite;
+      pointer-events: none;
+    }
+    .cake-container {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      height: 300px;
+      margin: 20px auto;
+      cursor: pointer;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(77, 168, 218, 0.5);
+      background: url('cake.jpg') no-repeat center;
+      background-size: cover;
+    }
+    .cake-container:hover {
+      transform: scale(1.1) rotate(2deg);
+      filter: brightness(1.2);
+      box-shadow: 0 10px 30px rgba(77, 168, 218, 0.7);
+    }
+    .cake-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .cake-message {
+      text-align: center;
+      font-size: 1.5rem;
+      color: #ffd700;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(77, 168, 218, 0.8), 0 0 20px rgba(255, 255, 255, 0.6);
+      animation: messageReveal 1.5s ease forwards;
+      margin-top: 20px;
+      position: relative;
+    }
+    @keyframes messageReveal {
+      0% { transform: translateY(50px); opacity: 0; filter: brightness(0.5); }
+      60% { transform: translateY(-10px); opacity: 1; filter: brightness(1.5); }
+      100% { transform: translateY(0); opacity: 1; filter: brightness(1); }
+    }
+    .cake-message-glow {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      border-radius: 10px;
+      background: linear-gradient(45deg, rgba(77, 168, 218, 0.4), rgba(179, 224, 255, 0.4));
+      filter: blur(15px);
+      z-index: -1;
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 10px rgba(77, 168, 218, 0.5); }
+      50% { box-shadow: 0 0 25px rgba(77, 168, 218, 0.9); }
+      100% { box-shadow: 0 0 10px rgba(77, 168, 218, 0.5); }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <canvas id="fireworks"></canvas>
+  <audio id="bg-music" loop>
+    <source src="https://www.kozco.com/tech/piano2-Coolio.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="pop-sound">
+    <source src="https://www.soundjay.com/buttons/sounds/button-30.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="cake-sound">
+    <source src="https://www.soundjay.com/misc/sounds/magic-chime-01.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="wish-sound-0">
+    <source src="https://www.soundjay.com/misc/sounds/magic-chime-01.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="wish-sound-1">
+    <source src="https://www.soundjay.com/buttons/sounds/button-30.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="wish-sound-2">
+    <source src="https://www.soundjay.com/misc/sounds/magic-wand-01.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="wish-sound-3">
+    <source src="https://www.soundjay.com/misc/sounds/twinkle-01.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="wish-sound-4">
+    <source src="https://www.soundjay.com/misc/sounds/chime-01.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="wish-sound-5">
+    <source src="https://www.soundjay.com/misc/sounds/magic-spell-01.mp3" type="audio/mpeg">
+  </audio>
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    const CakeCutting = () => {
+      const [showMessage, setShowMessage] = useState(false);
+
+      const handleCakeClick = () => {
+        if (!showMessage) {
+          setShowMessage(true);
+          document.getElementById('cake-sound').play().catch(err => console.log("Cake sound error:", err));
+        }
+      };
+
+      return (
+        <div className="mt-8">
+          <div className="cake-container" onClick={handleCakeClick}>
+            <p className="text-center text-lg font-semibold text-blue-800 mb-2">NHẤN VÀO BÁNH ĐỂ XEM LỜI CHÚC!</p>
+            <img src="CjUyen.jpg" alt="Birthday Cake" className="cake-image" />
+          </div>
+          {showMessage && (
+            <div className="cake-message">
+              Chúc chị Uyên một sinh nhật rực rỡ và tràn đầy năng lượng! 🎂
+              <div className="cake-message-glow"></div>
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    const App = () => {
+      const [currentWish, setCurrentWish] = useState(0);
+      const [balloons, setBalloons] = useState([]);
+      const [sparkles, setSparkles] = useState([]);
+      const [confetti, setConfetti] = useState([]);
+      const [balloonConfetti, setBalloonConfetti] = useState([]);
+      const [buttonSparkles, setButtonSparkles] = useState([]);
+      const [wishChanged, setWishChanged] = useState(false);
+      const [userWish, setUserWish] = useState('');
+      const [showWishModal, setShowWishModal] = useState(false);
+      const [showSpecialModal, setShowSpecialModal] = useState(false);
+      const [showGeneralModal, setShowGeneralModal] = useState(false);
+      const [storedWishes, setStoredWishes] = useState([]);
+      const [modalSparkles, setModalSparkles] = useState([]);
+      const [modalConfetti, setModalConfetti] = useState([]);
+      const [modalStars, setModalStars] = useState([]);
+      const [modalPetals, setModalPetals] = useState([]);
+      const [specialModalSparkles, setSpecialModalSparkles] = useState([]);
+      const [specialModalConfetti, setSpecialModalConfetti] = useState([]);
+      const [specialModalStars, setSpecialModalStars] = useState([]);
+      const [specialModalPetals, setSpecialModalPetals] = useState([]);
+      const [generalModalSparkles, setGeneralModalSparkles] = useState([]);
+      const [generalModalConfetti, setGeneralModalConfetti] = useState([]);
+      const [generalModalStars, setGeneralModalStars] = useState([]);
+      const [generalModalPetals, setGeneralModalPetals] = useState([]);
+      const friendName = "chị Uyên";
+      const username = new URLSearchParams(window.location.search).get('username') || 'Khách';
+      const isAdmin = username.toLowerCase() === 'admin';
+      const wishes = [
+        undefined,
+        `Chúc ${friendName} sinh nhật vui vẻ, luôn mạnh mẽ và bứt phá mọi giới hạn! 💪`,
+        `Mong ${friendName} có một năm mới tràn đầy năng lượng và thành công rực rỡ! 🚀`,
+        `Chúc ${friendName} tuổi mới khỏe mạnh, luôn dẫn đầu và đạt mọi mục tiêu! 🌟`,
+        `Chúc ${friendName} ngày càng cool ngầu, luôn tỏa sáng và chinh phục mọi thử thách! 🏆`,
+        `Chúc mừng sinh nhật ${friendName}! Mong chị luôn là nguồn cảm hứng, lan tỏa năng lượng tích cực và đạt được mọi ước mơ! 🎉`
+      ];
+      const balloonImages = [
+        'https://images.pexels.com/photos/10435104/pexels-photo-10435104.png',
+        'https://images.pexels.com/photos/10435106/pexels-photo-10435106.png',
+        'https://images.pexels.com/photos/10435105/pexels-photo-10435105.png'
+      ];
+      const particlesRef = useRef([]);
+
+      useEffect(() => {
+        const music = document.getElementById('bg-music');
+        music.volume = 0.3;
+        music.play().catch(err => console.log("Music auto-play prevented:", err));
+
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const animateFireworks = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          
+          if (Math.random() < 0.1) {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height * 0.7;
+            for (let i = 0; i < 40; i++) {
+              particlesRef.current.push({
+                x,
+                y,
+                vx: (Math.random() - 0.5) * 12,
+                vy: (Math.random() - 0.5) * 12,
+                color: `hsl(${Math.random() * 360}, 100%, 70%)`,
+                size: Math.random() * 8 + 4,
+                life: 120,
+                alpha: 1
+              });
+            }
+          }
+
+          particlesRef.current.forEach((p, i) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.05;
+            p.life -= 1;
+            p.size *= 0.98;
+            p.alpha = p.life / 120;
+            
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = `${p.color.slice(0, -1)}, ${p.alpha})`;
+            ctx.fill();
+            
+            if (p.life <= 0) {
+              particlesRef.current.splice(i, 1);
+            }
+          });
+
+          requestAnimationFrame(animateFireworks);
+        };
+        animateFireworks();
+
+        const createBgSparkles = () => {
+          const sparkles = document.createElement('div');
+          sparkles.className = 'bg-sparkle';
+          sparkles.style.left = `${Math.random() * 100}%`;
+          sparkles.style.top = `${Math.random() * 100}%`;
+          sparkles.style.animationDelay = `${Math.random() * 1.5}s`;
+          document.body.appendChild(sparkles);
+          setTimeout(() => sparkles.remove(), 1800);
+        };
+        const bgSparkleInterval = setInterval(createBgSparkles, 300);
+
+        const createButtonSparkles = () => {
+          const newSparkles = Array.from({ length: 5 }, (_, i) => ({
+            id: Date.now() + i,
+            left: Math.random() * 200 - 100,
+            top: Math.random() * 80 - 40,
+            delay: Math.random() * 0.8
+          }));
+          setButtonSparkles(prev => [...prev, ...newSparkles]);
+          setTimeout(() => {
+            setButtonSparkles(prev => prev.filter(s => !newSparkles.some(ns => ns.id === s.id)));
+          }, 1200);
+        };
+        const buttonSparkleInterval = setInterval(createButtonSparkles, 1000);
+
+        const createBalloons = () => {
+          const newBalloons = Array.from({ length: 4 }, (_, i) => ({
+            id: Date.now() + i,
+            left: Math.random() * (window.innerWidth - 70),
+            image: balloonImages[Math.floor(Math.random() * balloonImages.length)]
+          }));
+          setBalloons(prev => [...prev, ...newBalloons]);
+        };
+        const balloonInterval = setInterval(createBalloons, 2000);
+
+        if (isAdmin) {
+          const wishes = JSON.parse(localStorage.getItem('userWishes') || '[]');
+          setStoredWishes(wishes);
+        }
+
+        return () => {
+          clearInterval(balloonInterval);
+          clearInterval(bgSparkleInterval);
+          clearInterval(buttonSparkleInterval);
+          particlesRef.current = [];
+        };
+      }, [isAdmin]);
+
+      const handleWishChange = () => {
+        try {
+          setWishChanged(true);
+          setTimeout(() => setWishChanged(false), 1500);
+          let nextWish = (currentWish + 1) % wishes.length;
+          
+          if (!wishes[nextWish]) {
+            nextWish = (nextWish + 1) % wishes.length;
+          }
+          
+          setCurrentWish(nextWish);
+          const sound = document.getElementById(`wish-sound-${nextWish}`);
+          if (sound) {
+            sound.play().catch(err => console.log("Sound play error:", err));
+          } else {
+            console.log(`Sound wish-sound-${nextWish} not found`);
+          }
+
+          const isSpecialWish = nextWish === 5;
+          const sparkleCount = isSpecialWish ? 80 : 40;
+          const confettiCount = isSpecialWish ? 120 : 60;
+
+          const newSparkles = Array.from({ length: sparkleCount }, (_, i) => ({
+            id: Date.now() + i,
+            left: Math.random() * 500 - 250,
+            top: Math.random() * 150 - 75,
+            delay: Math.random() * 0.8
+          }));
+          setSparkles(newSparkles);
+
+          const newConfetti = Array.from({ length: confettiCount }, (_, i) => ({
+            id: Date.now() + i + 1000,
+            left: Math.random() * window.innerWidth,
+            hue: Math.random() * 360,
+            delay: Math.random() * 0.5
+          }));
+          setConfetti(newConfetti);
+
+          setTimeout(() => {
+            setSparkles([]);
+            setConfetti([]);
+          }, 3000);
+        } catch (err) {
+          console.error("Error in handleWishChange:", err);
+        }
+      };
+
+      const handleBalloonPop = (id, left) => {
+        try {
+          setBalloons(prev => 
+            prev.map(b => b.id === id ? {...b, popped: true} : b)
+          );
+          document.getElementById('pop-sound').play().catch(err => console.log("Pop sound error:", err));
+
+          const newBalloonConfetti = Array.from({ length: 20 }, (_, i) => ({
+            id: Date.now() + i + 3000,
+            left: left,
+            x: (Math.random() - 0.5) * 100,
+            y: (Math.random() - 0.5) * 100,
+            hue: Math.random() * 360,
+            delay: Math.random() * 0.3
+          }));
+          setBalloonConfetti(prev => [...prev, ...newBalloonConfetti]);
+
+          setTimeout(() => {
+            setBalloons(prev => prev.filter(b => b.id !== id));
+            setBalloonConfetti(prev => prev.filter(c => !newBalloonConfetti.some(nc => nc.id === c.id)));
+          }, 1500);
+        } catch (err) {
+          console.error("Error in handleBalloonPop:", err);
+        }
+      };
+
+      const handleWishSubmit = () => {
+        if (userWish.trim()) {
+          const now = new Date();
+          const wishData = {
+            name: friendName,
+            wish: userWish,
+            timestamp: now.toISOString(),
+            user: username
+          };
+          const wishes = JSON.parse(localStorage.getItem('userWishes') || '[]');
+          wishes.push(wishData);
+          localStorage.setItem('userWishes', JSON.stringify(wishes));
+          setStoredWishes(wishes);
+          setUserWish('');
+          setShowWishModal(false);
+
+          if (username.toLowerCase() === 'phương anh') {
+            setShowSpecialModal(true);
+            createModalEffects('special');
+          } else {
+            setShowSpecialModal(false);
+          }
+
+          setShowGeneralModal(true);
+          createModalEffects('general');
+        }
+      };
+
+      const createModalEffects = (type = 'normal') => {
+        const newSparkles = Array.from({ length: 50 }, (_, i) => ({
+          id: Date.now() + i,
+          left: Math.random() * 100 + '%',
+          top: Math.random() * 100 + '%',
+          delay: Math.random() * 1.5
+        }));
+        const newConfetti = Array.from({ length: 60 }, (_, i) => ({
+          id: Date.now() + i + 1000,
+          left: Math.random() * 100 + '%',
+          hue: Math.random() * 360,
+          delay: Math.random() * 1
+        }));
+        const newStars = Array.from({ length: 30 }, (_, i) => ({
+          id: Date.now() + i + 2000,
+          left: Math.random() * 100 + '%',
+          delay: Math.random() * 2
+        }));
+        const newPetals = Array.from({ length: 40 }, (_, i) => ({
+          id: Date.now() + i + 3000,
+          left: Math.random() * 100 + '%',
+          delay: Math.random() * 3
+        }));
+
+        if (type === 'special') {
+          setSpecialModalSparkles(newSparkles);
+          setSpecialModalConfetti(newConfetti);
+          setSpecialModalStars(newStars);
+          setSpecialModalPetals(newPetals);
+          setTimeout(() => {
+            setSpecialModalSparkles([]);
+            setSpecialModalConfetti([]);
+            setSpecialModalStars([]);
+            setSpecialModalPetals([]);
+          }, 3000);
+        } else if (type === 'general') {
+          setGeneralModalSparkles(newSparkles);
+          setGeneralModalConfetti(newConfetti);
+          setGeneralModalStars(newStars);
+          setGeneralModalPetals(newPetals);
+          setTimeout(() => {
+            setGeneralModalSparkles([]);
+            setGeneralModalConfetti([]);
+            setGeneralModalStars([]);
+            setGeneralModalPetals([]);
+          }, 3000);
+        } else {
+          setModalSparkles(newSparkles);
+          setModalConfetti(newConfetti);
+          setModalStars(newStars);
+          setModalPetals(newPetals);
+          setTimeout(() => {
+            setModalSparkles([]);
+            setModalConfetti([]);
+            setModalStars([]);
+            setModalPetals([]);
+          }, 3000);
+        }
+      };
+
+      const formatTimestamp = (timestamp) => {
+        const date = new Date(timestamp);
+        return `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()} ${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}`;
+      };
+
+      return (
+        <div className="min-h-screen flex flex-col items-center p-4 sm:p-6 relative z-10">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white mb-8 sm:mb-10 title-glow">
+            Chúc Mừng Sinh Nhật {friendName}! 🎉
+          </h1>
+
+          <div className="bg-white bg-opacity-90 p-6 sm:p-8 rounded-2xl shadow-2xl wish-container max-w-md sm:max-w-lg w-full mb-8 sm:mb-10 transition-all hover:scale-105 relative" tabIndex="0" onFocus={(e) => e.target.blur()}>
+            <div className="soft-shadow"></div>
+            {wishChanged && <div className="glow-container"></div>}
+            <p className={`text-xl sm:text-2xl text-gray-900 mb-4 sm:mb-6 font-bold ${wishChanged ? `wish-transition-${currentWish}` : ''} wish-style-${currentWish} text-center`}>
+              {wishes[currentWish] || 'Chọn lời chúc tiếp theo!'}
+            </p>
+            {sparkles.map(sparkle => (
+              <div
+                key={sparkle.id}
+                className="sparkle"
+                style={{
+                  left: `calc(50% + ${sparkle.left}px)`,
+                  top: `calc(50% + ${sparkle.top}px)`,
+                  animationDelay: `${sparkle.delay}s`
+                }}
+              />
+            ))}
+            {confetti.map(piece => (
+              <div
+                key={piece.id}
+                className="confetti"
+                style={{
+                  left: piece.left,
+                  '--hue': piece.hue,
+                  animationDelay: `${piece.delay}s`
+                }}
+              />
+            ))}
+            <div className="flex justify-center">
+              <button
+                onClick={handleWishChange}
+                className="wish-button px-6 sm:px-8 py-2 sm:py-3 rounded-full transition-all shadow-md hover:shadow-lg text-base sm:text-lg font-semibold"
+              >
+                Lời Chúc ➡
+              </button>
+            </div>
+            {buttonSparkles.map(sparkle => (
+              <div
+                key={sparkle.id}
+                className="button-sparkle"
+                style={{
+                  left: `calc(50% + ${sparkle.left}px)`,
+                  top: `calc(50% + ${sparkle.top}px)`,
+                  animationDelay: `${sparkle.delay}s`
+                }}
+              />
+            ))}
+          </div>
+
+          <div className="mt-6 p-6 bg-white bg-opacity-90 rounded-2xl shadow-2xl max-w-md w-full">
+            <h3 className="text-2xl font-bold text-blue-800 mb-4 text-center">Viết Lời Chúc Của Bạn! 🌟</h3>
+            <div className="wish-textarea-container">
+              <textarea
+                value={userWish}
+                onChange={(e) => setUserWish(e.target.value)}
+                placeholder="Hãy viết lời chúc của bạn cho chị Uyên..."
+                className="wish-textarea"
+                rows="4"
+              />
+              <div className="textarea-glow"></div>
+              {[...Array(12)].map((_, i) => (
+                <div
+                  key={`textarea-sparkle-${i}`}
+                  className="textarea-sparkle"
+                  style={{
+                    left: `${Math.random() * 100}%`,
+                    top: `${Math.random() * 100}%`,
+                    animationDelay: `${Math.random() * 2.5}s`
+                  }}
+                />
+              ))}
+            </div>
+            <button
+              onClick={() => { setShowWishModal(true); createModalEffects(); }}
+              className="prayer-button w-full mt-4"
+            >
+              Gửi Lời Chúc
+            </button>
+            {buttonSparkles.map(sparkle => (
+              <div
+                key={sparkle.id}
+                className="button-sparkle"
+                style={{
+                  left: `calc(50% + ${sparkle.left}px)`,
+                  top: `calc(50% + ${sparkle.top}px)`,
+                  animationDelay: `${sparkle.delay}s`
+                }}
+              />
+            ))}
+          </div>
+
+          <CakeCutting />
+
+          {isAdmin && storedWishes.length > 0 && (
+            <div className="admin-wish-view mt-8 w-full max-w-lg">
+              <h3 className="text-2xl">Danh Sách Lời Chúc</h3>
+              <ul>
+                {storedWishes.map((wishData, index) => (
+                  <li key={index} className={wishData.user.toLowerCase() === 'phương anh' ? 'highlight-wish' : ''}>
+                    {wishData.user.toLowerCase() === 'phương anh' && (
+                      <>
+                        {[...Array(5)].map((_, i) => (
+                          <div
+                            key={`highlight-sparkle-${i}`}
+                            className="highlight-sparkle"
+                            style={{
+                              left: `${Math.random() * 100}%`,
+                              top: `${Math.random() * 100}%`,
+                              animationDelay: `${Math.random() * 1.5}s`
+                            }}
+                          />
+                        ))}
+                      </>
+                    )}
+                    <strong>{wishData.name}</strong> ({formatTimestamp(wishData.timestamp)}): {wishData.wish}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {showWishModal && (
+            <div className="modal">
+              <div className="modal-content">
+                <h3 className="text-2xl font-bold text-white mb-4">Xác Nhận Lời Chúc</h3>
+                <p className="text-lg">Bạn muốn gửi lời chúc này cho {friendName}?</p>
+                <p className="special-message">"{userWish}"</p>
+                <div className="flex justify-center space-x-4 mt-6">
+                  <button
+                    onClick={handleWishSubmit}
+                    className="prayer-button"
+                  >
+                    Gửi
+                  </button>
+                  <button
+                    onClick={() => setShowWishModal(false)}
+                    className="prayer-button bg-gradient-to-r from-gray-500 to-gray-700"
+                  >
+                    Hủy
+                  </button>
+                </div>
+                {modalSparkles.map(sparkle => (
+                  <div
+                    key={sparkle.id}
+                    className="modal-sparkle"
+                    style={{
+                      left: sparkle.left,
+                      top: sparkle.top,
+                      animationDelay: `${sparkle.delay}s`
+                    }}
+                  />
+                ))}
+                {modalConfetti.map(piece => (
+                  <div
+                    key={piece.id}
+                    className="modal-confetti"
+                    style={{
+                      left: piece.left,
+                      '--hue': piece.hue,
+                      animationDelay: `${piece.delay}s`
+                    }}
+                  />
+                ))}
+                {modalStars.map(star => (
+                  <div
+                    key={star.id}
+                    className="modal-star"
+                    style={{
+                      left: star.left,
+                      animationDelay: `${star.delay}s`
+                    }}
+                  />
+                ))}
+                {modalPetals.map(petal => (
+                  <div
+                    key={petal.id}
+                    className="modal-petal"
+                    style={{
+                      left: petal.left,
+                      animationDelay: `${petal.delay}s`
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {showSpecialModal && (
+            <div className="modal">
+              <div className="special-modal-content">
+                <h3 className="text-2xl font-bold text-white mb-4">Lời Chúc Đặc Biệt</h3>
+                <p className="text-lg">Lời chúc của bạn đã được gửi đến {friendName}! 🎉</p>
+                <p className="special-message">Phương Anh đã gửi một điều ước đặc biệt!</p>
+                <button
+                  onClick={() => setShowSpecialModal(false)}
+                  className="prayer-button mt-6"
+                >
+                  Đóng
+                </button>
+                {specialModalSparkles.map(sparkle => (
+                  <div
+                    key={sparkle.id}
+                    className="special-modal-sparkle"
+                    style={{
+                      left: sparkle.left,
+                      top: sparkle.top,
+                      animationDelay: `${sparkle.delay}s`
+                    }}
+                  />
+                ))}
+                {specialModalConfetti.map(piece => (
+                  <div
+                    key={piece.id}
+                    className="special-modal-confetti"
+                    style={{
+                      left: piece.left,
+                      '--hue': piece.hue,
+                      animationDelay: `${piece.delay}s`
+                    }}
+                  />
+                ))}
+                {specialModalStars.map(star => (
+                  <div
+                    key={star.id}
+                    className="special-modal-star"
+                    style={{
+                      left: star.left,
+                      animationDelay: `${star.delay}s`
+                    }}
+                  />
+                ))}
+                {specialModalPetals.map(petal => (
+                  <div
+                    key={petal.id}
+                    className="special-modal-petal"
+                    style={{
+                      left: petal.left,
+                      animationDelay: `${petal.delay}s`
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {showGeneralModal && (
+            <div className="modal">
+              <div className="general-modal-content">
+                <h3 className="text-2xl font-bold text-white mb-4">Lời Cảm Ơn</h3>
+                <p className="text-lg">Cảm ơn bạn đã gửi lời chúc đến {friendName}! 🎉</p>
+                <p className="special-message">Lời chúc của bạn đã được lưu lại và sẽ làm {friendName} rất vui!</p>
+                <button
+                  onClick={() => setShowGeneralModal(false)}
+                  className="prayer-button mt-6"
+                >
+                  Đóng
+                </button>
+                {generalModalSparkles.map(sparkle => (
+                  <div
+                    key={sparkle.id}
+                    className="general-modal-sparkle"
+                    style={{
+                      left: sparkle.left,
+                      top: sparkle.top,
+                      animationDelay: `${sparkle.delay}s`
+                    }}
+                  />
+                ))}
+                {generalModalConfetti.map(piece => (
+                  <div
+                    key={piece.id}
+                    className="general-modal-confetti"
+                    style={{
+                      left: piece.left,
+                      '--hue': piece.hue,
+                      animationDelay: `${piece.delay}s`
+                    }}
+                  />
+                ))}
+                {generalModalStars.map(star => (
+                  <div
+                    key={star.id}
+                    className="general-modal-star"
+                    style={{
+                      left: star.left,
+                      animationDelay: `${star.delay}s`
+                    }}
+                  />
+                ))}
+                {generalModalPetals.map(petal => (
+                  <div
+                    key={petal.id}
+                    className="general-modal-petal"
+                    style={{
+                      left: petal.left,
+                      animationDelay: `${petal.delay}s`
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {balloons.map(balloon => (
+            <div
+              key={balloon.id}
+              className={`balloon ${balloon.popped ? 'popped' : ''}`}
+              style={{
+                left: balloon.left,
+                backgroundImage: `url(${balloon.image})`
+              }}
+              onClick={() => handleBalloonPop(balloon.id, balloon.left)}
+            />
+          ))}
+          {balloonConfetti.map(piece => (
+            <div
+              key={piece.id}
+              className="balloon-confetti"
+              style={{
+                left: piece.left,
+                '--hue': piece.hue,
+                '--x': `${piece.x}px`,
+                '--y': `${piece.y}px`,
+                animationDelay: `${piece.delay}s`
+              }}
+            />
+          ))}
+          {confetti.map(piece => (
+            <div
+              key={piece.id}
+              className="confetti"
+              style={{
+                left: piece.left,
+                '--hue': piece.hue,
+                animationDelay: `${piece.delay}s`
+              }}
+            />
+          ))}
+        </div>
+      );
+    };
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>

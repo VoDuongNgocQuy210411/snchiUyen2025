@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Trị Danh Sách Ước Nguyện</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #e6f3ff; color: #333; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { color: #ff69b4; text-align: center; }
+        .wish-card { background: #fff; padding: 15px; margin: 10px 0; border-radius: 10px; box-shadow: 0 0 8px rgba(0,0,0,0.1); animation: fadeIn 0.5s; }
+        .wish-card:hover { background: #f9ebfd; }
+        .time { color: #666; font-size: 0.9em; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Quản Trị Danh Sách Ước Nguyện</h1>
+        <div id="wishList"></div>
+    </div>
+
+    <script>
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            return `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()} ${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}`;
+        }
+
+        function loadWishes() {
+            const wishes = JSON.parse(localStorage.getItem('wishes') || '[]');
+            const wishList = document.getElementById('wishList');
+            wishList.innerHTML = '';
+            wishes.forEach(wish => {
+                const div = document.createElement('div');
+                div.className = 'wish-card';
+                div.innerHTML = `<strong>${wish.name}</strong><br>${wish.wish}<br><span class="time">Thời gian: ${formatTime(wish.timestamp)}</span>`;
+                wishList.appendChild(div);
+            });
+        }
+
+        window.onload = loadWishes;
+    </script>
+</body>
+</html>

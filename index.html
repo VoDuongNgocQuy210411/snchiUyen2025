@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng Nhập - Chúc Mừng Sinh Nhật</title>
+  <link rel="website icon" href="sndn.jpg">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #ff6b6b, #ffb3b3, #ffe6e6);
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .login-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px rgba(255, 182, 193, 0.4);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      animation: fadeIn 1s ease;
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .login-container h2 {
+      color: #ff4d4d;
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    }
+    .error-message {
+      color: #ff3333;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    .error-message.show {
+      display: block;
+    }
+    .sparkle {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: radial-gradient(circle, #ffd700, transparent);
+      border-radius: 50%;
+      animation: sparkle 1.5s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes sparkle {
+      0% { transform: scale(0) rotate(0deg); opacity: 1; }
+      100% { transform: scale(3) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Đăng Nhập 🎉</h2>
+    <p class="error-message" id="error-message">Tên đăng nhập hoặc mật khẩu không đúng!</p>
+    <div class="mb-4">
+      <input
+        type="text"
+        id="username"
+        placeholder="Tên đăng nhập"
+        class="w-full p-3 rounded-lg border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-500 transition-all"
+      />
+    </div>
+    <div class="mb-6">
+      <input
+        type="password"
+        id="password"
+        placeholder="Mật khẩu"
+        class="w-full p-3 rounded-lg border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-500 transition-all"
+      />
+    </div>
+    <button
+      onclick="handleLogin()"
+      class="bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white px-8 py-3 rounded-full transition-all shadow-md hover:shadow-lg w-full"
+    >
+      Đăng Nhập
+    </button>
+  </div>
+
+<script>
+  function handleLogin() {
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    const errorMessage = document.getElementById('error-message');
+
+    if (username === 'Triệu Trần Phương Anh' && password === '02112011') {
+      // Tạo hiệu ứng lấp lánh khi đăng nhập thành công
+      for (let i = 0; i < 20; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = `${Math.random() * 100}%`;
+        sparkle.style.top = `${Math.random() * 100}%`;
+        sparkle.style.animationDelay = `${Math.random() * 0.5}s`;
+        document.querySelector('.login-container').appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1500);
+      }
+      // Chuyển hướng sau 1 giây để thấy hiệu ứng
+      setTimeout(() => {
+        window.location.href = 'Phương Anh.html';
+      }, 1000);
+    } else if (username === 'admin' && password === '02112104') {
+      // Tạo hiệu ứng lấp lánh khi đăng nhập thành công
+      for (let i = 0; i < 20; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = `${Math.random() * 100}%`;
+        sparkle.style.top = `${Math.random() * 100}%`;
+        sparkle.style.animationDelay = `${Math.random() * 0.5}s`;
+        document.querySelector('.login-container').appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1500);
+      }
+      // Chuyển hướng sau 1 giây để thấy hiệu ứng
+      setTimeout(() => {
+        window.location.href = 'admin.html';
+      }, 1000);
+    } else if (username === 'Hồ Quang Đại' && password === '08062011') {
+      // Tạo hiệu ứng lấp lánh khi đăng nhập thành công
+      for (let i = 0; i < 20; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = `${Math.random() * 100}%`;
+        sparkle.style.top = `${Math.random() * 100}%`;
+        sparkle.style.animationDelay = `${Math.random() * 0.5}s`;
+        document.querySelector('.login-container').appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1500);
+      }
+      // Chuyển hướng sau 1 giây để thấy hiệu ứng
+      setTimeout(() => {
+        window.location.href = 'Uyên.html';
+      }, 1000);
+    } else if (username === 'Lê Nhã Uyên' && password === '18092011') {
+      // Tạo hiệu ứng lấp lánh khi đăng nhập thành công
+      for (let i = 0; i < 20; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = `${Math.random() * 100}%`;
+        sparkle.style.top = `${Math.random() * 100}%`;
+        sparkle.style.animationDelay = `${Math.random() * 0.5}s`;
+        document.querySelector('.login-container').appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1500);
+      }
+      // Chuyển hướng sau 1 giây để thấy hiệu ứng
+      setTimeout(() => {
+        window.location.href = 'Uyên.html';
+      }, 1000);
+    } else if (username === 'Võ Quốc Cường' && password === '20032011') {
+      // Tạo hiệu ứng lấp lánh khi đăng nhập thành công
+      for (let i = 0; i < 20; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = `${Math.random() * 100}%`;
+        sparkle.style.top = `${Math.random() * 100}%`;
+        sparkle.style.animationDelay = `${Math.random() * 0.5}s`;
+        document.querySelector('.login-container').appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1500);
+      }
+      // Chuyển hướng sau 1 giây để thấy hiệu ứng
+      setTimeout(() => {
+        window.location.href = 'Cường.html';
+      }, 1000);
+    } else {
+      errorMessage.classList.add('show');
+      setTimeout(() => errorMessage.classList.remove('show'), 3000);
+    }
+
+    // Xử lý sự kiện nhấn Enter
+    document.getElementById('username').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') handleLogin();
+    });
+    document.getElementById('password').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') handleLogin();
+    });
+  }
+</script>
+</body>
+</html>
